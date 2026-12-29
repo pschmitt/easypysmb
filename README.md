@@ -27,8 +27,8 @@ e.store_file('/tmp/test.txt', 'share1/test.txt')
 # Retrieve files
 f = e.retrieve_file('share1/text.txt')
 
-# Backup files
-e.backup_file('share1/text.txt', 'share2/test.backup.txt')
+# Backup files (destination first)
+e.backup_file('share2/test.backup.txt', 'share1/text.txt')
 
 # mkdir -p
 e.mkdir('share1/dir1/dir2/dir3')
