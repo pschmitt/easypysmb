@@ -203,11 +203,14 @@ class EasyPySMB:
         tmp_file = self.retrieve_file(
             share_name=share_name, dest_path=file_path, file_obj=tmp_file
         )
-        res = self.store_file(
-            share_name=backup_share_name,
-            dest_path=backup_file_path,
-            file_obj=tmp_file,
-        )
+        # retrieve_file returns a text mode file, but pysmb needs bytes
+        tmp_file.close()
+        with open(tmp_file.name, "rb") as f:
+            res = self.store_file(
+                share_name=backup_share_name,
+                dest_path=backup_file_path,
+                file_obj=f,
+            )
         # Clean up
         os.remove(tmp_file.name)
         return res
